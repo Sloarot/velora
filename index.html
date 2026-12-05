@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora Homes · Homes in Málaga for international buyers and tenants</title>
+<meta name="description" content="Velora Homes (demo): homes for sale and long-term rent in Málaga, Spain. Service in English, Spanish, Dutch and German.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1f3a4d; --navy-2:#2b4d63; --terra:#c8643b; --terra-2:#b15530;
+    --sand:#f4f1ec; --sand-2:#ebe4d8; --ink:#1d2228; --muted:#5f6b75; --line:#e2dbcf;
+    --radius:14px; --shadow:0 10px 30px rgba(31,58,77,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .6rem}
+  h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:600;color:var(--terra)}
+  .lead{color:var(--muted);max-width:640px}
+  section{padding:84px 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:600 .95rem Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+  .btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:var(--terra-2)}
+  .btn-ghost{background:transparent;border:1.5px solid currentColor}
+  .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-2)}
+
+  /* ---------- Demo switcher (Sistematiq) ---------- */
+  .ribbon{background:#111a21;color:#cfd8de;font-size:.82rem}
+  .demos{max-width:1180px;margin:0 auto;padding:7px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .demos .lbl{opacity:.8}
+  .demos a,.demos span.here{color:#fff;text-decoration:none;padding:2px 10px;border-radius:999px;border:1px solid #ffffff33}
+  .demos a:hover{background:#ffffff1a}
+  .demos .here{background:var(--terra);border-color:var(--terra)}
+  .demos .by{margin-left:auto;opacity:.75}
+  .demos .by a{border:0;padding:0;text-decoration:underline}
+
+  /* ---------- Nav ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:1.3rem;font-weight:600;color:var(--navy)}
+  .brand img{width:34px;height:34px}
+  .links{display:flex;gap:22px;margin-left:auto}
+  .links a{text-decoration:none;color:var(--ink);font-size:.93rem;font-weight:500}
+  .links a:hover{color:var(--terra)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:#fff;padding:6px 11px;font:600 .8rem Inter,sans-serif;cursor:pointer;color:var(--muted)}
+  .lang button.on{background:var(--navy);color:#fff}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:640px;display:flex;align-items:flex-end;color:#fff;
+        background:linear-gradient(135deg,#2b4d63,#c8643b) center/cover;padding:0}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--hero-img) center/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,26,33,.15) 0%,rgba(17,26,33,.70) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:70px;width:100%}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4rem);max-width:760px}
+  .hero p{max-width:600px;font-size:1.1rem;opacity:.95}
+  .search{margin-top:28px;background:#fff;color:var(--ink);border-radius:18px;padding:10px;display:grid;
+          grid-template-columns:auto 1fr 1fr 1fr auto;gap:8px;box-shadow:var(--shadow);max-width:920px}
+  .seg{display:flex;background:var(--sand);border-radius:12px;padding:4px}
+  .seg button{border:0;background:transparent;padding:10px 16px;border-radius:9px;font:600 .9rem Inter,sans-serif;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .search label{display:flex;flex-direction:column;font-size:.72rem;font-weight:600;color:var(--muted);padding:4px 10px;border-left:1px solid var(--line)}
+  .search select{border:0;font:500 .95rem Inter,sans-serif;background:transparent;color:var(--ink);padding:3px 0;cursor:pointer}
+  .search .btn{border-radius:12px}
+
+  /* ---------- Stats ---------- */
+  .stats{background:var(--navy);color:#fff;padding:34px 0}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stats b{display:block;font-family:Fraunces,serif;font-size:1.9rem}
+  .stats span{opacity:.8;font-size:.9rem}
+
+  /* ---------- Listings ---------- */
+  .list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:500 .85rem Inter,sans-serif;cursor:pointer}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--sand-2),#d9c9b3)}
+  .ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+  .ph .tag,.ph .ref{z-index:2}
+  .ph .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--navy);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .ph .ref{position:absolute;top:12px;right:12px;background:rgba(17,26,33,.7);color:#fff;font-size:.72rem;padding:3px 9px;border-radius:999px}
+  .ph .ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.35}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .price{font-family:Fraunces,serif;font-size:1.45rem;color:var(--navy)}
+  .price small{font-family:Inter,sans-serif;font-size:.8rem;color:var(--muted)}
+  .meta{display:flex;gap:14px;color:var(--muted);font-size:.88rem}
+  .feat{display:flex;gap:6px;flex-wrap:wrap}
+  .feat span{background:var(--sand);font-size:.74rem;padding:3px 9px;border-radius:999px}
+  .card .desc{font-size:.88rem;color:var(--muted);flex:1}
+  .card .ask{margin-top:4px;align-self:flex-start;background:none;border:0;color:var(--terra);font:600 .9rem Inter,sans-serif;cursor:pointer;padding:0}
+  .card .ask:hover{text-decoration:underline}
+  .empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:var(--sand);border-radius:var(--radius)}
+
+  /* ---------- Zones ---------- */
+  .zones{background:var(--sand)}
+  .zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .zone{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
+  .zone h3{font-size:1.25rem}
+  .zone .pm{color:var(--terra);font-weight:600;font-size:.9rem}
+  .zone p{color:var(--muted);font-size:.92rem;margin:.4rem 0 0}
+  .note{font-size:.8rem;color:var(--muted);margin-top:18px}
+
+  /* ---------- Guides ---------- */
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+  .guide{border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .guide ul{padding-left:0;list-style:none;margin:14px 0 0}
+  .guide li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:.95rem}
+  .guide li::before{content:"✓";position:absolute;left:4px;color:var(--terra);font-weight:700}
+  .guide li b{color:var(--navy)}
+
+  /* ---------- Team ---------- */
+  .team{background:var(--navy);color:#fff}
+  .team .lead{color:#c9d5dd}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+  .agent{background:var(--navy-2);border-radius:var(--radius);overflow:hidden}
+  .agent .ph{aspect-ratio:1/1;background:linear-gradient(135deg,#3a6079,#6f8ea3)}
+  .agent .ph .ico{font-family:Fraunces,serif;font-size:3.4rem;opacity:.6;color:#fff}
+  .agent .body{padding:20px}
+  .agent h3{font-size:1.25rem;margin:0}
+  .agent .role{color:#f0b392;font-size:.88rem;font-weight:600}
+  .agent p{color:#c9d5dd;font-size:.9rem;margin:.5rem 0 0}
+  .langs{display:flex;gap:6px;margin-top:10px}
+  .langs span{border:1px solid #ffffff44;border-radius:6px;font-size:.72rem;padding:2px 7px;font-weight:600}
+
+  /* ---------- Owners ---------- */
+  .owners .box{background:linear-gradient(120deg,var(--terra),#d98a5f);color:#fff;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+  .owners .box p{opacity:.95}
+  .owners ul{margin:0;padding-left:18px}
+  .owners .btn{background:#fff;color:var(--terra)}
+
+  /* ---------- Contact ---------- */
+  .contact .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px}
+  .info{background:var(--sand);border-radius:var(--radius);padding:28px}
+  .info dt{font-weight:600;color:var(--navy);margin-top:14px}
+  .info dt:first-child{margin-top:0}
+  .info dd{margin:2px 0 0;color:var(--muted)}
+  .chatcta{border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .chatcta .try{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* ---------- Footer & demo cards ---------- */
+  footer{background:#111a21;color:#9fb0bc;padding:56px 0 30px;font-size:.9rem}
+  .demo-cards h3{color:#fff;font-size:1.3rem}
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 36px}
+  .demo-card{display:block;text-decoration:none;background:#1a2630;border:1px solid #ffffff1a;border-radius:12px;padding:18px;color:#cfd8de}
+  a.demo-card:hover{border-color:var(--terra)}
+  .demo-card b{color:#fff;display:block;margin-bottom:4px}
+  .demo-card .go{color:#f0b392;font-weight:600;font-size:.85rem;display:block;margin-top:8px}
+  .demo-card.here{border-color:var(--terra)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #ffffff1a;padding-top:22px}
+  .foot a{color:#cfd8de}
+
+  /* ---------- Chat widget ---------- */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--terra);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 .95rem Inter,sans-serif;box-shadow:0 10px 30px rgba(200,100,59,.45);cursor:pointer;display:flex;gap:8px;align-items:center}
+  .panel{position:fixed;right:22px;bottom:86px;z-index:61;width:380px;max-width:calc(100vw - 30px);height:560px;max-height:calc(100vh - 120px);background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+  .panel.open{display:flex}
+  .panel header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .panel header .dot{width:9px;height:9px;border-radius:50%;background:#5ad18a}
+  .panel header b{font-size:.98rem}
+  .panel header small{display:block;opacity:.75;font-size:.75rem}
+  .panel header button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+  .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#faf8f5}
+  .m{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;font-size:.92rem;line-height:1.45}
+  .m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+  .m.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .m.e{align-self:center;color:#b00020;font-size:.82rem;background:none}
+  .typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+  .sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;background:#faf8f5}
+  .sugg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:500 .78rem Inter,sans-serif;cursor:pointer}
+  .panel form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .panel input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 .95rem Inter,sans-serif}
+  .panel form button{background:var(--terra);color:#fff;border:0;border-radius:10px;padding:0 15px;font-weight:600;cursor:pointer}
+  .panel .disc{font-size:.7rem;color:var(--muted);text-align:center;padding:0 10px 8px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .grid,.zgrid,.tgrid,.demo-grid{grid-template-columns:1fr 1fr}
+    .search{grid-template-columns:1fr 1fr}
+    .search .seg{grid-column:1/-1}
+    .search label{border-left:0}
+    .owners .box,.guides,.contact .cgrid{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 22px;border-bottom:1px solid var(--line);gap:14px}
+    .links.open{display:flex}
+    .burger{display:block;margin-left:auto}
+    .lang{margin-left:0}
+    .grid,.zgrid,.tgrid,.demo-grid{grid-template-columns:1fr}
+    .search{grid-template-columns:1fr}
+    .hero{min-height:720px}
+    section{padding:64px 0}
+    .owners .box{padding:30px}
+    .demos .by{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- Demo switcher: links between the three Sistematiq demos -->
+<div class="ribbon">
+  <div class="demos" role="navigation" aria-label="Demos">
+    <span class="lbl" data-i18n="demos.lbl">Sistematiq live demos:</span>
+    <a href="https://casabrisa.sistematiq.com.co" data-i18n="demos.hotel">Hotel</a>
+    <a href="https://clinicaalba.sistematiq.com.co" data-i18n="demos.clinic">Dental clinic</a>
+    <span class="here" data-i18n="demos.estate">Real estate</span>
+    <span class="by"><span data-i18n="demos.by">AI assistants by</span> <a href="https://sistematiq.com.co">sistematiq.com.co</a></span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="">Velora Homes</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links" onclick="this.classList.remove('open')">
+      <a href="#homes" data-i18n="nav.homes">Homes</a>
+      <a href="#zones" data-i18n="nav.zones">Areas</a>
+      <a href="#guides" data-i18n="nav.guides">Buy &amp; rent</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#owners" data-i18n="nav.owners">Sell with us</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="es">ES</button></div>
+  </div>
+</nav>
+
+<header class="hero" id="top" style="--hero-img:url('img/hero.jpg')">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#f0b392" data-i18n="hero.eyebrow">Málaga · Costa del Sol</span>
+    <h1 data-i18n="hero.h">Your home in Málaga, explained in your language</h1>
+    <p data-i18n="hero.p">Homes for sale and long-term rent in the city's best neighbourhoods. Our assistant answers 24/7 in English, Spanish, Dutch and German, and books viewings directly in our agents' calendars.</p>
+    <div class="search">
+      <div class="seg" id="opSeg">
+        <button data-op="venta" class="on" data-i18n="op.buy">Buy</button>
+        <button data-op="alquiler" data-i18n="op.rent">Rent</button>
+      </div>
+      <label><span data-i18n="f.zone">Area</span>
+        <select id="fZone">
+          <option value="" data-i18n="f.any">Any</option>
+          <option value="centro">Centro &amp; Soho</option>
+          <option value="este" data-i18n="f.east">East (beaches)</option>
+          <option value="huelin">Huelin</option>
+          <option value="teatinos">Teatinos</option>
+        </select>
+      </label>
+      <label><span data-i18n="f.beds">Bedrooms</span>
+        <select id="fBeds"><option value="0" data-i18n="f.any">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+      </label>
+      <label><span data-i18n="f.max">Max. price</span>
+        <select id="fMax"></select>
+      </label>
+      <a class="btn btn-terra" href="#homes" data-i18n="f.go">Search</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>4</b><span data-i18n="st.lang">languages spoken</span></div>
+    <div><b>24/7</b><span data-i18n="st.bot">AI assistant</span></div>
+    <div><b>48 h</b><span data-i18n="st.val">free valuation report</span></div>
+    <div><b>0 €</b><span data-i18n="st.fee">agency fee for tenants</span></div>
+  </div>
+</div>
+
+<section id="homes">
+  <div class="wrap">
+    <div class="list-head">
+      <div>
+        <span class="eyebrow" data-i18n="homes.eyebrow">Our listings</span>
+        <h2 id="homesTitle">Homes for sale</h2>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-x="vistas_mar" data-i18n="x.sea">Sea views</button>
+        <button class="chip" data-x="piscina" data-i18n="x.pool">Pool</button>
+        <button class="chip" data-x="garaje" data-i18n="x.garage">Garage</button>
+        <button class="chip" data-x="terraza" data-i18n="x.terrace">Terrace / patio</button>
+        <button class="chip" data-x="mascotas" data-i18n="x.pets" id="petChip">Pets allowed</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="zones" id="zones">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="z.eyebrow">Where to live</span>
+    <h2 data-i18n="z.h">Málaga by neighbourhood</h2>
+    <p class="lead" data-i18n="z.p">From the historic centre to the old fishing villages on the east side, every area has its own rhythm. Average asking prices for the city are around 3,750–3,975 €/m² to buy and 16.5–17 €/m² per month to rent.</p>
+    <div class="zgrid" id="zgrid"></div>
+    <p class="note" data-i18n="z.note">Indicative figures based on property portal averages (late 2026). Not a valuation.</p>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="g.eyebrow">Good to know</span>
+    <h2 data-i18n="g.h">Buying and renting in Spain, the short version</h2>
+    <div class="guides">
+      <div class="guide">
+        <h3 data-i18n="g.buy.h">Buying</h3>
+        <ul>
+          <li data-i18n="g.buy.1"><b>NIE number</b> required: get it at a Spanish consulate or police station in Spain.</li>
+          <li data-i18n="g.buy.2"><b>Budget 8–12% extra</b> for taxes and fees: 7% transfer tax on resale homes in Andalucía, or 10% VAT + 1.2% stamp duty on new builds.</li>
+          <li data-i18n="g.buy.3"><b>Deposit contract</b> (arras), usually 10%, then signing at the notary 6–10 weeks later.</li>
+          <li data-i18n="g.buy.4"><b>Video viewings</b> available if you are still abroad.</li>
+        </ul>
+      </div>
+      <div class="guide">
+        <h3 data-i18n="g.rent.h">Renting long term</h3>
+        <ul>
+          <li data-i18n="g.rent.1"><b>No agency fee</b> for tenants: the landlord pays (Spanish Housing Law 12/2023).</li>
+          <li data-i18n="g.rent.2"><b>Deposit</b> of one month, plus at most two months of extra guarantee.</li>
+          <li data-i18n="g.rent.3"><b>Minimum 12 months</b>. You can leave after 6 months with 30 days' notice.</li>
+          <li data-i18n="g.rent.4"><b>No holiday rentals</b>: Málaga has paused new tourist licences, so we only do long-term lets.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" data-i18n="g.note">General information only, not legal or tax advice. Our agents can recommend independent lawyers and advisors.</p>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#f0b392" data-i18n="t.eyebrow">Our team</span>
+    <h2 data-i18n="t.h">Local agents who speak your language</h2>
+    <p class="lead" data-i18n="t.p">Each agent covers their own areas and manages their own viewing calendar, so the assistant can book you straight in.</p>
+    <div class="tgrid">
+      <div class="agent"><div class="ph"><span class="ico">L</span><img src="img/lucia.jpg" alt="Lucía Ortega" onerror="this.remove()"></div>
+        <div class="body"><h3>Lucía Ortega</h3><span class="role" data-i18n="t.lucia.r">Centro · Soho · Huelin</span>
+          <p data-i18n="t.lucia.p">Born in the old town. Knows every rooftop terrace and which streets stay quiet at night.</p>
+          <div class="langs"><span>ES</span><span>EN</span></div></div></div>
+      <div class="agent"><div class="ph"><span class="ico">S</span><img src="img/sophie.jpg" alt="Sophie van Dijk" onerror="this.remove()"></div>
+        <div class="body"><h3>Sophie van Dijk</h3><span class="role" data-i18n="t.sophie.r">East side · International buyers</span>
+          <p data-i18n="t.sophie.p">Moved from Utrecht twelve years ago. Helps northern European families with every step, from NIE to notary.</p>
+          <div class="langs"><span>NL</span><span>EN</span><span>DE</span><span>ES</span></div></div></div>
+      <div class="agent"><div class="ph"><span class="ico">J</span><img src="img/javier.jpg" alt="Javier Romero" onerror="this.remove()"></div>
+        <div class="body"><h3>Javier Romero</h3><span class="role" data-i18n="t.javier.r">Teatinos · New builds</span>
+          <p data-i18n="t.javier.p">Specialist in new developments and family homes near the university and the technology park.</p>
+          <div class="langs"><span>ES</span><span>EN</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="owners" id="owners">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <span class="eyebrow" style="color:#fff" data-i18n="o.eyebrow">For owners</span>
+        <h2 data-i18n="o.h">Free valuation within 48 hours</h2>
+        <p data-i18n="o.p">An agent visits your home and sends you a written price report. Sell for 3% + VAT, only if we sell. Rent it out for one month's rent + VAT, tenant screening included.</p>
+      </div>
+      <div>
+        <ul>
+          <li data-i18n="o.1">Professional photos and virtual tour</li>
+          <li data-i18n="o.2">Listed on idealista, Fotocasa, Kyero and Rightmove Overseas</li>
+          <li data-i18n="o.3">Support until the notary or the signed lease</li>
+        </ul>
+        <p><button class="btn" onclick="openChat(T[lang]['o.ask'])" data-i18n="o.btn">Book a free valuation</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="c.eyebrow">Contact</span>
+    <h2 data-i18n="c.h">Visit us in the Soho</h2>
+    <div class="cgrid">
+      <dl class="info">
+        <dt data-i18n="c.addr.h">Office</dt><dd data-i18n="c.addr">Soho de Málaga, next to the CAC Málaga art centre (demo address)</dd>
+        <dt data-i18n="c.hours.h">Office hours</dt><dd data-i18n="c.hours">Mon–Fri 9:30–14:00 and 16:30–19:30 · Sat 10:00–13:30</dd>
+        <dt data-i18n="c.view.h">Viewings</dt><dd data-i18n="c.view">Mon–Fri 10:00–13:30 and 17:00–19:30 · Sat 10:00–13:00, at least 24 h in advance</dd>
+        <dt data-i18n="c.lang.h">Languages</dt><dd>English · Español · Nederlands · Deutsch</dd>
+      </dl>
+      <div class="chatcta">
+        <h3 data-i18n="c.chat.h">The fastest way: ask our assistant</h3>
+        <p class="lead" data-i18n="c.chat.p">It searches our listings, answers questions about buying or renting in Spain and books viewings in real time. Try one of these:</p>
+        <div class="try" id="tryBtns"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="demo-cards">
+      <h3 data-i18n="demos.h">See the other demos</h3>
+      <div class="demo-grid">
+        <a class="demo-card" href="https://casabrisa.sistematiq.com.co"><b data-i18n="demos.hotel.n">Casa Brisa · Cartagena</b><span data-i18n="demos.hotel.d">Boutique hotel. The assistant answers guests and passes bookings to reception.</span><span class="go" data-i18n="demos.try">Try it →</span></a>
+        <a class="demo-card" href="https://clinicaalba.sistematiq.com.co"><b data-i18n="demos.clinic.n">Clínica Dental Alba · Bogotá</b><span data-i18n="demos.clinic.d">Dental clinic. The assistant books real appointments in each dentist's calendar.</span><span class="go" data-i18n="demos.try">Try it →</span></a>
+        <div class="demo-card here"><b data-i18n="demos.estate.n">Velora Homes · Málaga</b><span data-i18n="demos.estate.d">Real estate. Searches listings in 4 languages and books viewings with the right agent.</span><span class="go" data-i18n="demos.here">You are here</span></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span data-i18n="f.demo">Velora Homes is a fictional agency: a demo by SistematiQ S.A.S. Listings, agents and prices are not real.</span>
+      <span><a href="https://sistematiq.com.co/privacidad.html" data-i18n="f.priv">Privacy policy</a> · <a href="https://sistematiq.com.co">sistematiq.com.co</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Chat widget -->
+<button class="fab" id="fab" onclick="openChat()">💬 <span data-i18n="chat.fab">Ask our assistant</span></button>
+<div class="panel" id="panel" role="dialog" aria-label="Chat">
+  <header><span class="dot"></span><div><b>Velora Homes</b><small data-i18n="chat.sub">Assistant · EN · ES · NL · DE</small></div><button onclick="closeChat()" aria-label="Close">×</button></header>
+  <div class="log" id="log"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatForm"><input id="q" autocomplete="off"><button data-i18n="chat.send">Send</button></form>
+  <div class="disc" data-i18n="chat.disc">Demo: fictional listings. Don't share sensitive data.</div>
+</div>
+
+<script>
+/* ======================= CONFIG ======================= */
+const CHAT_URL = "https://n8n.sistematiq.com.co/webhook/velora-chat";
+const USE_WEB_CHAT = true;
+const SESSION_KEY = "velora_session";
+
+/* ======================= LISTINGS (same data as the n8n table) ======================= */
+const L = [
+  {ref:"V01",op:"venta",zona:"Centro",g:"centro",tipo:{en:"Apartment",es:"Piso"},hab:2,m2:75,precio:365000,x:[],es:"Edificio rehabilitado, ascensor, balcón, a 5 min de calle Larios",en:"Restored building, lift, balcony, 5 min from Calle Larios",agente:"Lucía Ortega"},
+  {ref:"V02",op:"venta",zona:"Soho",g:"centro",tipo:{en:"Penthouse",es:"Ático"},hab:1,m2:55,precio:310000,x:["terraza"],es:"Terraza de 20 m² con vistas al puerto, aire acondicionado",en:"20 m² terrace with port views, air conditioning",agente:"Lucía Ortega"},
+  {ref:"V03",op:"venta",zona:"La Malagueta",g:"este",tipo:{en:"Apartment",es:"Piso"},hab:3,m2:110,precio:935000,x:["vistas_mar","garaje"],es:"Vistas al mar, garaje, a 100 m de la playa",en:"Sea views, garage, 100 m from the beach",agente:"Sophie van Dijk"},
+  {ref:"V04",op:"venta",zona:"El Limonar",g:"este",tipo:{en:"Villa",es:"Villa"},hab:4,m2:260,precio:1650000,x:["piscina","garaje","terraza"],es:"Parcela de 600 m², piscina, jardín, garaje doble",en:"600 m² plot, pool, garden, double garage",agente:"Sophie van Dijk"},
+  {ref:"V05",op:"venta",zona:"Pedregalejo",g:"este",tipo:{en:"Townhouse",es:"Adosado"},hab:3,m2:140,precio:640000,x:["terraza"],es:"Patio, a 3 min de la playa",en:"Patio, 3 min from the beach",agente:"Sophie van Dijk"},
+  {ref:"V06",op:"venta",zona:"Teatinos",g:"teatinos",tipo:{en:"New build",es:"Obra nueva"},hab:3,m2:95,precio:345000,x:["piscina","garaje"],es:"Entrega 2027, piscina comunitaria, garaje, trastero. IVA no incluido",en:"Ready 2027, communal pool, garage, storage room. VAT not included",agente:"Javier Romero"},
+  {ref:"V07",op:"venta",zona:"Huelin",g:"huelin",tipo:{en:"Apartment",es:"Piso"},hab:2,m2:70,precio:255000,x:[],es:"Ascensor, cerca de la playa de la Misericordia",en:"Lift, close to Misericordia beach",agente:"Lucía Ortega"},
+  {ref:"V08",op:"venta",zona:"El Palo",g:"este",tipo:{en:"Apartment to renovate",es:"Piso a reformar"},hab:2,m2:68,precio:215000,x:[],es:"A 2 min de la playa, ideal inversión",en:"2 min from the beach, ideal investment",agente:"Sophie van Dijk"},
+  {ref:"V09",op:"venta",zona:"Cerrado de Calderón",g:"este",tipo:{en:"House",es:"Casa"},hab:4,m2:150,precio:720000,x:["vistas_mar","piscina","terraza"],es:"Vistas al mar, piscina, jardín",en:"Sea views, pool, garden",agente:"Sophie van Dijk"},
+  {ref:"A01",op:"alquiler",zona:"Centro",g:"centro",tipo:{en:"Studio",es:"Estudio"},hab:0,m2:40,precio:1050,x:[],es:"Amueblado, aire acondicionado",en:"Furnished, air conditioning",agente:"Lucía Ortega"},
+  {ref:"A02",op:"alquiler",zona:"Soho",g:"centro",tipo:{en:"Apartment",es:"Piso"},hab:1,m2:55,precio:1250,x:["mascotas"],es:"Amueblado, balcón",en:"Furnished, balcony",agente:"Lucía Ortega"},
+  {ref:"A03",op:"alquiler",zona:"La Malagueta",g:"este",tipo:{en:"Apartment",es:"Piso"},hab:2,m2:85,precio:2100,x:["vistas_mar"],es:"Vistas al mar, amueblado",en:"Sea views, furnished",agente:"Sophie van Dijk"},
+  {ref:"A04",op:"alquiler",zona:"Teatinos",g:"teatinos",tipo:{en:"Apartment",es:"Piso"},hab:3,m2:100,precio:1500,x:["piscina","garaje","mascotas"],es:"Garaje, piscina comunitaria, sin amueblar",en:"Garage, communal pool, unfurnished",agente:"Javier Romero"},
+  {ref:"A05",op:"alquiler",zona:"Huelin",g:"huelin",tipo:{en:"Apartment",es:"Piso"},hab:2,m2:70,precio:1150,x:["mascotas"],es:"Amueblado, ascensor",en:"Furnished, lift",agente:"Lucía Ortega"},
+  {ref:"A06",op:"alquiler",zona:"El Limonar",g:"este",tipo:{en:"House",es:"Casa"},hab:4,m2:220,precio:3800,x:["piscina","garaje","terraza","mascotas"],es:"Jardín, piscina, garaje",en:"Garden, pool, garage",agente:"Sophie van Dijk"},
+  {ref:"A07",op:"alquiler",zona:"Pedregalejo",g:"este",tipo:{en:"Apartment",es:"Piso"},hab:2,m2:75,precio:1450,x:["terraza"],es:"Terraza, amueblado",en:"Terrace, furnished",agente:"Sophie van Dijk"},
+];
+
+const ZONES = [
+  {n:"Centro",pm:"~4,800 €/m²",en:"Pedestrian historic centre, cathedral, Picasso Museum and Calle Larios. Huge international demand, little parking.",es:"Casco histórico peatonal: catedral, Museo Picasso y calle Larios. Mucha demanda internacional, poco aparcamiento."},
+  {n:"Soho",pm:"~4,500 €/m²",en:"Street-art district by the port. Small apartments and penthouses, galleries and cafés.",es:"Barrio de arte urbano junto al puerto. Pisos pequeños y áticos, galerías y cafés."},
+  {n:"La Malagueta",pm:"6,000–8,500 €/m²",en:"Beachfront, a short walk from the centre. The most sought-after (and priciest) address in town.",es:"Primera línea de playa a pocos minutos del centro. La dirección más buscada y más cara."},
+  {n:"El Limonar",pm:"5,500–7,000 €/m²",en:"Villas with gardens on the hillside. Quiet, green and exclusive.",es:"Villas con jardín en la ladera. Tranquilo, verde y exclusivo."},
+  {n:"Pedregalejo · El Palo",pm:"3,500–4,800 €/m²",en:"Former fishing villages with a seafront promenade and beach bars. Very popular with expats.",es:"Antiguos barrios de pescadores con paseo marítimo y chiringuitos. Muy popular entre extranjeros."},
+  {n:"Huelin · Teatinos",pm:"~3,300–3,400 €/m²",en:"Best value: Huelin by the western beaches, Teatinos with new builds, university and family life.",es:"La mejor relación calidad-precio: Huelin junto a las playas del oeste, Teatinos con obra nueva, universidad y vida familiar."},
+];
+
+/* ======================= TRANSLATIONS ======================= */
+const T = {
+ en:{
+  "demos.lbl":"Sistematiq live demos:","demos.hotel":"Hotel","demos.clinic":"Dental clinic","demos.estate":"Real estate","demos.by":"AI assistants by",
+  "demos.h":"See the other demos","demos.try":"Try it →","demos.here":"You are here",
+  "demos.hotel.n":"Casa Brisa · Cartagena","demos.hotel.d":"Boutique hotel. The assistant answers guests and passes bookings to reception.",
+  "demos.clinic.n":"Clínica Dental Alba · Bogotá","demos.clinic.d":"Dental clinic. The assistant books real appointments in each dentist's calendar.",
+  "demos.estate.n":"Velora Homes · Málaga","demos.estate.d":"Real estate. Searches listings in 4 languages and books viewings with the right agent.",
+  "nav.homes":"Homes","nav.zones":"Areas","nav.guides":"Buy & rent","nav.team":"Team","nav.owners":"Sell with us","nav.contact":"Contact",
+  "hero.eyebrow":"Málaga · Costa del Sol","hero.h":"Your home in Málaga, explained in your language",
+  "hero.p":"Homes for sale and long-term rent in the city's best neighbourhoods. Our assistant answers 24/7 in English, Spanish, Dutch and German, and books viewings directly in our agents' calendars.",
+  "op.buy":"Buy","op.rent":"Rent","f.zone":"Area","f.any":"Any","f.east":"East (beaches)","f.beds":"Bedrooms","f.max":"Max. price","f.go":"Search",
+  "st.lang":"languages spoken","st.bot":"AI assistant","st.val":"free valuation report","st.fee":"agency fee for tenants",
+  "homes.eyebrow":"Our listings","homes.sale":"Homes for sale","homes.rent":"Homes for long-term rent",
+  "x.sea":"Sea views","x.pool":"Pool","x.garage":"Garage","x.terrace":"Terrace / patio","x.pets":"Pets allowed",
+  "card.beds":"bed","card.studio":"Studio","card.month":"/month","card.ask":"Ask about this home →","card.agent":"Agent",
+  "card.askmsg":"Hi! I'm interested in {ref} in {zona}. Can you tell me more and when I could see it?",
+  "empty":"No homes match these filters. Try another area or a higher budget, or ask our assistant.",
+  "z.eyebrow":"Where to live","z.h":"Málaga by neighbourhood",
+  "z.p":"From the historic centre to the old fishing villages on the east side, every area has its own rhythm. Average asking prices for the city are around 3,750–3,975 €/m² to buy and 16.5–17 €/m² per month to rent.",
+  "z.note":"Indicative figures based on property portal averages (late 2026). Not a valuation.",
+  "g.eyebrow":"Good to know","g.h":"Buying and renting in Spain, the short version","g.buy.h":"Buying","g.rent.h":"Renting long term",
+  "g.buy.1":"<b>NIE number</b> required: get it at a Spanish consulate or police station in Spain.",
+  "g.buy.2":"<b>Budget 8–12% extra</b> for taxes and fees: 7% transfer tax on resale homes in Andalucía, or 10% VAT + 1.2% stamp duty on new builds.",
+  "g.buy.3":"<b>Deposit contract</b> (arras), usually 10%, then signing at the notary 6–10 weeks later.",
+  "g.buy.4":"<b>Video viewings</b> available if you are still abroad.",
+  "g.rent.1":"<b>No agency fee</b> for tenants: the landlord pays (Spanish Housing Law 12/2023).",
+  "g.rent.2":"<b>Deposit</b> of one month, plus at most two months of extra guarantee.",
+  "g.rent.3":"<b>Minimum 12 months</b>. You can leave after 6 months with 30 days' notice.",
+  "g.rent.4":"<b>No holiday rentals</b>: Málaga has paused new tourist licences, so we only do long-term lets.",
+  "g.note":"General information only, not legal or tax advice. Our agents can recommend independent lawyers and advisors.",
+  "t.eyebrow":"Our team","t.h":"Local agents who speak your language","t.p":"Each agent covers their own areas and manages their own viewing calendar, so the assistant can book you straight in.",
+  "t.lucia.r":"Centro · Soho · Huelin","t.lucia.p":"Born in the old town. Knows every rooftop terrace and which streets stay quiet at night.",
+  "t.sophie.r":"East side · International buyers","t.sophie.p":"Moved from Utrecht twelve years ago. Helps northern European families with every step, from NIE to notary.",
+  "t.javier.r":"Teatinos · New builds","t.javier.p":"Specialist in new developments and family homes near the university and the technology park.",
+  "o.eyebrow":"For owners","o.h":"Free valuation within 48 hours",
+  "o.p":"An agent visits your home and sends you a written price report. Sell for 3% + VAT, only if we sell. Rent it out for one month's rent + VAT, tenant screening included.",
+  "o.1":"Professional photos and virtual tour","o.2":"Listed on idealista, Fotocasa, Kyero and Rightmove Overseas","o.3":"Support until the notary or the signed lease",
+  "o.btn":"Book a free valuation","o.ask":"Hi! I own an apartment in Málaga and I'd like a free valuation.",
+  "c.eyebrow":"Contact","c.h":"Visit us in the Soho","c.addr.h":"Office","c.addr":"Soho de Málaga, next to the CAC Málaga art centre (demo address)",
+  "c.hours.h":"Office hours","c.hours":"Mon–Fri 9:30–14:00 and 16:30–19:30 · Sat 10:00–13:30",
+  "c.view.h":"Viewings","c.view":"Mon–Fri 10:00–13:30 and 17:00–19:30 · Sat 10:00–13:00, at least 24 h in advance","c.lang.h":"Languages",
+  "c.chat.h":"The fastest way: ask our assistant","c.chat.p":"It searches our listings, answers questions about buying or renting in Spain and books viewings in real time. Try one of these:",
+  "f.demo":"Velora Homes is a fictional agency: a demo by SistematiQ S.A.S. Listings, agents and prices are not real.","f.priv":"Privacy policy",
+  "chat.fab":"Ask our assistant","chat.sub":"Assistant · EN · ES · NL · DE","chat.send":"Send","chat.ph":"Type your message…",
+  "chat.disc":"Demo: fictional listings. Don't share sensitive data.",
+  "chat.hello":"Hi! I'm the Velora Homes assistant. Are you looking to buy or rent in Málaga? You can also write to me in Spanish, Dutch or German.",
+  "chat.err":"Sorry, I couldn't connect. Please try again in a moment.",
+  "chat.limit":"This demo conversation has reached its message limit. Thanks for trying it! Want an assistant like this for your business? Visit sistematiq.com.co",
+  "try":["Apartments to rent near the beach under 1,500 €","3-bedroom house with a pool to buy","How much tax do I pay when buying?","Ik zoek een appartement met zeezicht"]
+ },
+ es:{
+  "demos.lbl":"Demos en vivo de Sistematiq:","demos.hotel":"Hotel","demos.clinic":"Clínica dental","demos.estate":"Inmobiliaria","demos.by":"Asistentes de IA por",
+  "demos.h":"Mira las otras demos","demos.try":"Probar →","demos.here":"Estás aquí",
+  "demos.hotel.n":"Casa Brisa · Cartagena","demos.hotel.d":"Hotel boutique. El asistente atiende a los huéspedes y pasa las reservas a recepción.",
+  "demos.clinic.n":"Clínica Dental Alba · Bogotá","demos.clinic.d":"Clínica dental. El asistente agenda citas reales en el calendario de cada odontólogo.",
+  "demos.estate.n":"Velora Homes · Málaga","demos.estate.d":"Inmobiliaria. Busca inmuebles en 4 idiomas y agenda visitas con el agente adecuado.",
+  "nav.homes":"Inmuebles","nav.zones":"Zonas","nav.guides":"Comprar y alquilar","nav.team":"Equipo","nav.owners":"Vende con nosotros","nav.contact":"Contacto",
+  "hero.eyebrow":"Málaga · Costa del Sol","hero.h":"Tu casa en Málaga, explicada en tu idioma",
+  "hero.p":"Viviendas en venta y alquiler de larga temporada en los mejores barrios de la ciudad. Nuestro asistente responde 24/7 en español, inglés, neerlandés y alemán, y agenda visitas directamente en el calendario de nuestros agentes.",
+  "op.buy":"Comprar","op.rent":"Alquilar","f.zone":"Zona","f.any":"Cualquiera","f.east":"Este (playas)","f.beds":"Habitaciones","f.max":"Precio máx.","f.go":"Buscar",
+  "st.lang":"idiomas","st.bot":"asistente de IA","st.val":"informe de valoración gratis","st.fee":"comisión para inquilinos",
+  "homes.eyebrow":"Nuestra cartera","homes.sale":"Viviendas en venta","homes.rent":"Viviendas en alquiler de larga temporada",
+  "x.sea":"Vistas al mar","x.pool":"Piscina","x.garage":"Garaje","x.terrace":"Terraza / patio","x.pets":"Admite mascotas",
+  "card.beds":"hab.","card.studio":"Estudio","card.month":"/mes","card.ask":"Preguntar por este inmueble →","card.agent":"Agente",
+  "card.askmsg":"¡Hola! Me interesa el {ref} en {zona}. ¿Me cuentas más y cuándo podría verlo?",
+  "empty":"No hay inmuebles con estos filtros. Prueba otra zona o un presupuesto mayor, o pregúntale a nuestro asistente.",
+  "z.eyebrow":"Dónde vivir","z.h":"Málaga por barrios",
+  "z.p":"Del centro histórico a los antiguos barrios de pescadores del este, cada zona tiene su ritmo. La media de la ciudad ronda los 3.750–3.975 €/m² en venta y 16,5–17 €/m² al mes en alquiler.",
+  "z.note":"Cifras orientativas basadas en medias de portales (finales de 2026). No son una tasación.",
+  "g.eyebrow":"Conviene saber","g.h":"Comprar y alquilar en España, en resumen","g.buy.h":"Comprar","g.rent.h":"Alquilar (larga temporada)",
+  "g.buy.1":"<b>NIE obligatorio</b>: se pide en un consulado español o en la Policía Nacional en España.",
+  "g.buy.2":"<b>Cuenta con un 8–12 % extra</b> de impuestos y gastos: ITP del 7 % en segunda mano en Andalucía, o IVA del 10 % + AJD del 1,2 % en obra nueva.",
+  "g.buy.3":"<b>Contrato de arras</b>, normalmente del 10 %, y firma ante notario 6–10 semanas después.",
+  "g.buy.4":"<b>Videovisitas</b> si todavía vives en el extranjero.",
+  "g.rent.1":"<b>Sin comisión</b> para el inquilino: la paga el propietario (Ley 12/2023 de vivienda).",
+  "g.rent.2":"<b>Fianza</b> de un mes, más como máximo dos meses de garantía adicional.",
+  "g.rent.3":"<b>Mínimo 12 meses</b>. Puedes irte a partir de los 6 meses avisando con 30 días.",
+  "g.rent.4":"<b>Sin alquiler turístico</b>: Málaga ha suspendido las nuevas licencias turísticas, así que solo hacemos larga temporada.",
+  "g.note":"Información general, no es asesoramiento legal ni fiscal. Nuestros agentes pueden recomendarte abogados y asesores independientes.",
+  "t.eyebrow":"Nuestro equipo","t.h":"Agentes locales que hablan tu idioma","t.p":"Cada agente lleva sus zonas y su propio calendario de visitas, así el asistente puede reservarte directamente.",
+  "t.lucia.r":"Centro · Soho · Huelin","t.lucia.p":"Nacida en el casco antiguo. Conoce cada azotea y qué calles son tranquilas por la noche.",
+  "t.sophie.r":"Zona Este · Compradores internacionales","t.sophie.p":"Llegó de Utrecht hace doce años. Acompaña a familias del norte de Europa en cada paso, del NIE al notario.",
+  "t.javier.r":"Teatinos · Obra nueva","t.javier.p":"Especialista en promociones nuevas y viviendas familiares cerca de la universidad y el parque tecnológico.",
+  "o.eyebrow":"Para propietarios","o.h":"Valoración gratuita en 48 horas",
+  "o.p":"Un agente visita tu vivienda y te envía un informe de precio por escrito. Vende por el 3 % + IVA, solo si vendemos. Alquílala por una mensualidad + IVA, con selección de inquilinos incluida.",
+  "o.1":"Fotografía profesional y tour virtual","o.2":"Publicación en idealista, Fotocasa, Kyero y Rightmove Overseas","o.3":"Acompañamiento hasta el notario o la firma del contrato",
+  "o.btn":"Pedir valoración gratuita","o.ask":"¡Hola! Tengo un piso en Málaga y me gustaría una valoración gratuita.",
+  "c.eyebrow":"Contacto","c.h":"Visítanos en el Soho","c.addr.h":"Oficina","c.addr":"Soho de Málaga, junto al CAC Málaga (dirección de demostración)",
+  "c.hours.h":"Horario de oficina","c.hours":"L–V 9:30–14:00 y 16:30–19:30 · Sáb 10:00–13:30",
+  "c.view.h":"Visitas","c.view":"L–V 10:00–13:30 y 17:00–19:30 · Sáb 10:00–13:00, con 24 h de antelación","c.lang.h":"Idiomas",
+  "c.chat.h":"Lo más rápido: pregúntale a nuestro asistente","c.chat.p":"Busca en nuestra cartera, resuelve dudas sobre comprar o alquilar en España y agenda visitas en tiempo real. Prueba con:",
+  "f.demo":"Velora Homes es una agencia ficticia: una demostración de SistematiQ S.A.S. Los inmuebles, agentes y precios no son reales.","f.priv":"Política de privacidad",
+  "chat.fab":"Pregunta a nuestro asistente","chat.sub":"Asistente · ES · EN · NL · DE","chat.send":"Enviar","chat.ph":"Escribe tu mensaje…",
+  "chat.disc":"Demo: inmuebles ficticios. No compartas datos sensibles.",
+  "chat.hello":"¡Hola! Soy el asistente de Velora Homes. ¿Buscas comprar o alquilar en Málaga? También puedes escribirme en inglés, neerlandés o alemán.",
+  "chat.err":"Lo siento, no he podido conectar. Inténtalo de nuevo en un momento.",
+  "chat.limit":"Esta conversación de demostración ha llegado a su límite de mensajes. ¡Gracias por probarla! ¿Quieres un asistente así para tu negocio? Visita sistematiq.com.co",
+  "try":["Pisos de alquiler cerca de la playa por menos de 1.500 €","Casa de 3 habitaciones con piscina para comprar","¿Cuántos impuestos pago al comprar?","Ich suche eine Wohnung mit Meerblick"]
+ }
+};
+
+/* ======================= STATE & RENDER ======================= */
+let lang = "en", op = "venta";
+const extras = new Set();
+const fmt = n => lang === "es" ? n.toLocaleString("es-ES", {useGrouping:"always"}) : n.toLocaleString("en-GB");
+const ICON = {venta:"🏡", alquiler:"🔑"};
+
+function maxOptions(){
+  const sel = document.getElementById("fMax"), cur = sel.value;
+  const vals = op === "venta" ? [250000,400000,700000,1000000,2000000] : [1100,1300,1600,2500,4000];
+  sel.innerHTML = `<option value="0">${T[lang]["f.any"]}</option>` + vals.map(v => `<option value="${v}">${fmt(v)} €</option>`).join("");
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+function render(){
+  const g = document.getElementById("grid");
+  const zone = document.getElementById("fZone").value, beds = +document.getElementById("fBeds").value, max = +document.getElementById("fMax").value;
+  document.getElementById("homesTitle").textContent = T[lang][op === "venta" ? "homes.sale" : "homes.rent"];
+  document.getElementById("petChip").style.display = op === "alquiler" ? "" : "none";
+  if (op === "venta") extras.delete("mascotas");
+  const items = L.filter(p => p.op === op && (!zone || p.g === zone) && p.hab >= beds && (!max || p.precio <= max)
+                    && [...extras].every(x => p.x.includes(x))).sort((a,b) => a.precio - b.precio);
+  if (!items.length){ g.innerHTML = `<div class="empty">${T[lang].empty}</div>`; return; }
+  const xl = {vistas_mar:"x.sea",piscina:"x.pool",garaje:"x.garage",terraza:"x.terrace",mascotas:"x.pets"};
+  g.innerHTML = items.map(p => `
+    <article class="card">
+      <div class="ph"><span class="ico">${ICON[p.op]}</span><img loading="lazy" src="img/${p.ref}.jpg" alt="${p.tipo[lang]} · ${p.zona}" onerror="this.remove()">
+        <span class="tag">${p.zona}</span><span class="ref">${p.ref}</span></div>
+      <div class="body">
+        <div class="price">${fmt(p.precio)} €${p.op === "alquiler" ? `<small>${T[lang]["card.month"]}</small>` : ""}</div>
+        <div class="meta"><span>${p.tipo[lang]}</span><span>${p.hab ? p.hab + " " + T[lang]["card.beds"] : T[lang]["card.studio"]}</span><span>${p.m2} m²</span></div>
+        ${p.x.length ? `<div class="feat">${p.x.map(x => `<span>${T[lang][xl[x]]}</span>`).join("")}</div>` : ""}
+        <div class="desc">${p[lang]}. ${T[lang]["card.agent"]}: ${p.agente}.</div>
+        <button class="ask" data-ref="${p.ref}" data-zona="${p.zona}">${T[lang]["card.ask"]}</button>
+      </div>
+    </article>`).join("");
+}
+
+function renderZones(){
+  document.getElementById("zgrid").innerHTML = ZONES.map(z => `<div class="zone"><h3>${z.n}</h3><span class="pm">${lang === "es" ? z.pm.replace(/,/g,".") : z.pm}</span><p>${z[lang]}</p></div>`).join("");
+}
+
+function renderTry(){
+  const mk = el => T[lang].try.map(t => `<button class="${el === "sugg" ? "" : "chip"}" data-q="${t.replace(/"/g,"&quot;")}">${t}</button>`).join("");
+  document.getElementById("tryBtns").innerHTML = mk("try");
+  document.getElementById("sugg").innerHTML = mk("sugg");
+}
+
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = T[l][el.dataset.i18n]; if (v !== undefined) el.innerHTML = v; });
+  document.getElementById("q").placeholder = T[l]["chat.ph"];
+  maxOptions(); render(); renderZones(); renderTry();
+  try { localStorage.setItem("velora_lang", l); } catch(e){}
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+document.querySelectorAll("#opSeg button").forEach(b => b.onclick = () => {
+  op = b.dataset.op; document.querySelectorAll("#opSeg button").forEach(x => x.classList.toggle("on", x === b));
+  maxOptions(); render();
+});
+["fZone","fBeds","fMax"].forEach(id => document.getElementById(id).onchange = render);
+document.querySelectorAll("#chips .chip").forEach(c => c.onclick = () => {
+  const x = c.dataset.x; extras.has(x) ? extras.delete(x) : extras.add(x); c.classList.toggle("on"); render();
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest(".ask"); if (!b) return;
+  openChat(T[lang]["card.askmsg"].replace("{ref}", b.dataset.ref).replace("{zona}", b.dataset.zona));
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) openChat(b.dataset.q); });
+
+/* ======================= CHAT ======================= */
+const log = document.getElementById("log"), panel = document.getElementById("panel"), q = document.getElementById("q");
+let sessionId, greeted = false, busy = false;
+const newId = () => "velora-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+try { sessionId = sessionStorage.getItem(SESSION_KEY) || newId(); sessionStorage.setItem(SESSION_KEY, sessionId); } catch(e){ sessionId = newId(); }
+
+function add(text, cls){ const d = document.createElement("div"); d.className = "m " + cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function openChat(prefill){
+  panel.classList.add("open");
+  if (!greeted){ add(T[lang]["chat.hello"], "b"); greeted = true; }
+  if (prefill) send(prefill); else q.focus();
+}
+function closeChat(){ panel.classList.remove("open"); }
+
+async function send(text){
+  text = (text || "").trim(); if (!text || busy) return;
+  busy = true; document.getElementById("sugg").style.display = "none";
+  add(text, "u"); q.value = "";
+  const t = add("", "b"); t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  if (!USE_WEB_CHAT){ t.textContent = T[lang]["chat.err"]; busy = false; return; }
+  try {
+    const r = await fetch(CHAT_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({message:text, sessionId, lang})});
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    t.textContent = data.limit ? T[lang]["chat.limit"] : (data.reply || T[lang]["chat.err"]);
+  } catch(e){ t.textContent = T[lang]["chat.err"]; }
+  busy = false; log.scrollTop = log.scrollHeight; q.focus();
+}
+document.getElementById("chatForm").addEventListener("submit", e => { e.preventDefault(); send(q.value); });
+
+/* ======================= INIT ======================= */
+let saved = null; try { saved = localStorage.getItem("velora_lang"); } catch(e){}
+setLang(saved || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en"));
+</script>
+</body>
+</html>
